@@ -109,7 +109,7 @@ by it:
 | :--- | :--- | :--- |
 | static-site-generator.github.io | This repository: content, layouts and build scripts | Changing the website |
 | static-site-generator | The generator the site documents; its source, README, CHANGELOG, SECURITY.md and release binaries are the source of every fact here | Using ssg |
-| Velocity theme | The design, from ssg-themes.github.io (MIT, see `LICENSES/`), with its accent taken from the ssg logo | Restyling the site |
+| static-site-generator theme | The layouts, kept identical to `themes/static-site-generator` in ssg-themes.github.io: the Velocity theme (MIT, see `LICENSES/`) with its accent taken from the ssg logo | Restyling the site |
 | Static Site Generator | Builds and audits the site | Building locally and in CI |
 
 ---
@@ -184,6 +184,7 @@ site, they win. Themes live at <https://themes.static-site-generator.com/>.
 make build       # contrast, ssg build, anchors, post-build checks, og images, prune, ssg audit
 make serve       # build and serve locally
 make screenshot  # render static/images/screenshot.png from the build
+make theme-sync THEME_DIR=...  # copy _layouts/ from the theme
 make clean       # remove build output
 ```
 
@@ -196,6 +197,13 @@ from `main`, then submits the sitemap to IndexNow. `worker/notFound.js`
 answers `/404` with a 404 status. Images (logo, favicon, the default
 social card) come from cloudcdn.pro. `docs/WEBSITE-RUNBOOK.md` records the
 hosting, zone and SEO checks.
+
+`_layouts/` is a copy of `themes/static-site-generator` in
+[ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
+Change a layout there first, then run
+`make theme-sync THEME_DIR=<ssg-themes>/themes/static-site-generator` and
+bump `THEME_SHA` in `quality-gate.yml`; the "Layouts match the theme" job
+fails when the two differ.
 
 ---
 
