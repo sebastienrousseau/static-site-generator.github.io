@@ -30,6 +30,7 @@ jobs:
         with:
           # post-build.py dates the sitemap by the last commit.
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Install ssg
         run: |
