@@ -17,6 +17,7 @@ Two additions over the theme's list:
   `background` to a single token is checked at 7:1 as well, so a new
   component cannot pair two tokens without the gate seeing it.
 """
+
 from __future__ import annotations
 
 import re
@@ -37,7 +38,7 @@ def luminance(hex_colour: str) -> float:
     h = hex_colour.lstrip("#")
     if len(h) == 3:
         h = "".join(ch * 2 for ch in h)
-    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    r, g, b = (int(h[i : i + 2], 16) for i in (0, 2, 4))
     return 0.2126 * _linear(r) + 0.7152 * _linear(g) + 0.0722 * _linear(b)
 
 
@@ -48,20 +49,18 @@ def ratio(fg: str, bg: str) -> float:
     return (l1 + 0.05) / (l2 + 0.05)
 
 
-
 def parse_tokens(css: str, selector: str) -> dict[str, str]:
     """Extracts `--name: #hex;` pairs from the first block matching `selector`."""
     idx = css.find(selector)
     if idx == -1:
         return {}
-    block = css[idx: css.find("}", idx)]
+    block = css[idx : css.find("}", idx)]
     return {
         name: value
         for name, value in re.findall(
             r"(--[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;", block
         )
     }
-
 
 
 PAIRS = [
@@ -86,7 +85,12 @@ PAIRS = [
 
 HOVER_PAIRS = [
     ("--accent-ink", "--accent-hover", AAA_TEXT, "button label on hovered accent"),
-    ("--ink", "--surface-soft", AAA_TEXT, "body text on soft surface (code, hovered items)"),
+    (
+        "--ink",
+        "--surface-soft",
+        AAA_TEXT,
+        "body text on soft surface (code, hovered items)",
+    ),
     ("--ink-soft", "--surface-soft", AAA_TEXT, "secondary text on soft surface"),
     ("--ink", "--bg-soft", AAA_TEXT, "body text on soft section ground"),
     ("--ink-soft", "--bg-soft", AAA_TEXT, "secondary text on soft section ground"),
@@ -102,7 +106,7 @@ BACKGROUND = re.compile(r"background(?:-color)?:\s*var\((--[a-z0-9-]+)\)\s*;")
 
 def rule_pairs(css: str) -> list[tuple[str, str, float, str]]:
     """Every rule that sets both colour and background to one token each."""
-    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
     pairs = []
     for selector, body in RULE.findall(css):
         fg, bg = COLOR.search(body), BACKGROUND.search(body)
@@ -120,7 +124,9 @@ MODES = (
 
 
 def main() -> int:
-    css = (Path(__file__).resolve().parent.parent / "_layouts" / "styles.css").read_text(encoding="utf-8")
+    css = (
+        Path(__file__).resolve().parent.parent / "_layouts" / "styles.css"
+    ).read_text(encoding="utf-8")
     failures, checked = [], 0
     for mode, selector in MODES:
         tokens = parse_tokens(css, selector)
@@ -134,7 +140,9 @@ def main() -> int:
             got = ratio(tokens[fg], tokens[bg])
             checked += 1
             if got + 1e-9 < target:
-                failures.append(f"{mode}: {label}: {tokens[fg]} on {tokens[bg]} = {got:.2f}:1, need {target}:1")
+                failures.append(
+                    f"{mode}: {label}: {tokens[fg]} on {tokens[bg]} = {got:.2f}:1, need {target}:1"
+                )
     if failures:
         print(f"contrast: {len(failures)} failure(s)", file=sys.stderr)
         for f in failures:
