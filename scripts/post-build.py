@@ -5,6 +5,8 @@
 - Points og:url and the hreflang alternate at each page's own canonical
   URL (the layout's shared head cannot know it; ssg sets the canonical).
 - Replaces the dev-server origin ssg leaves in some links with base_url.
+- Points the theme's /documentation/ links at the docs host, where the
+  command reference lives (the site has no /documentation/ page).
 - Writes one sitemap.xml for the whole site; each entry is dated by the
   last commit to the page's source, so a rebuild of the same commit
   produces the same file.
@@ -32,6 +34,11 @@ BASE = CONFIG["base_url"].rstrip("/")
 OUT = Path(CONFIG["output_dir"])
 SKIP_IN_SITEMAP = {"404", "offline", "thanks"}
 DEV_HOSTS = ("http://127.0.0.1:8000", "http://localhost:8000")
+# The command reference lives on the docs host; a zone rule 301s
+# /documentation/ there, so the theme's header and footer links point
+# at it directly.
+DOCS = "https://docs.static-site-generator.com/ssg/index.html"
+DOCS_LINK = re.compile(r'href="/documentation/[^"]*"')
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]+)"\s*/?>')
 OG_URL = re.compile(r'(<meta property="og:url" content=")[^"]*(")')
 HREFLANG = re.compile(r'(<link rel="alternate" href=")[^"]*(" hreflang=)')
@@ -67,6 +74,7 @@ def fix_page(page: Path) -> tuple[str | None, str]:
     text = page.read_text(encoding="utf-8")
     for dev in DEV_HOSTS:
         text = text.replace(dev, BASE)
+    text = DOCS_LINK.sub(f'href="{DOCS}"', text)
     m = CANONICAL.search(text)
     url = m.group(1) if m else None
     if url:
