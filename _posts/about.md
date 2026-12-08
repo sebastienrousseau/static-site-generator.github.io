@@ -47,5 +47,5 @@ receives security fixes. Read the [changelog](/changelog/) before upgrading.
 
 static-site-generator.com is the project's homepage. It is built with ssg
 itself, from the
-[shokunin.github.io](https://github.com/sebastienrousseau/shokunin.github.io)
-repository, which held the site under the project's old name.
+[static-site-generator.github.io](https://github.com/sebastienrousseau/static-site-generator.github.io)
+repository, called shokunin.github.io under the project's old name.

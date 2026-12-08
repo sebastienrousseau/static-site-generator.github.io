@@ -42,5 +42,5 @@ and describes the checks CI runs.
 ## What about this website?
 
 The source of static-site-generator.com is in
-[shokunin.github.io](https://github.com/sebastienrousseau/shokunin.github.io).
+[static-site-generator.github.io](https://github.com/sebastienrousseau/static-site-generator.github.io).
 Corrections are welcome as issues or pull requests there.

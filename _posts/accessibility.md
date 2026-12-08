@@ -36,5 +36,5 @@ an issue.
 ## How do I report a barrier?
 
 Use the [contact form](/contact/) or
-[open an issue](https://github.com/sebastienrousseau/shokunin.github.io/issues)
+[open an issue](https://github.com/sebastienrousseau/static-site-generator.github.io/issues)
 describing the page and the problem, and it will be fixed.
