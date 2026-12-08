@@ -5,7 +5,18 @@
 All notable changes to this website, static-site-generator.com (formerly
 shokunin.one), are documented here.
 
-## [0.0.5] - Unreleased
+## [0.0.6] - Unreleased
+
+### Removed
+
+- The `/documentation/` page. A zone rule 301s that path to
+  docs.static-site-generator.com, so the sitemap listed a redirect and
+  the live sitemap check failed. The theme's header and footer links,
+  the homepage "All subcommands" links and the getting-started link now
+  point at `https://docs.static-site-generator.com/ssg/index.html`
+  directly.
+
+## [0.0.5] - 2026-12-08
 
 ### Changed
 

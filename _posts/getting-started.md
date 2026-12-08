@@ -120,5 +120,5 @@ site's address and work through the rest.
 ssg deploy --target github-pages -f config.toml
 ```
 
-The [command reference](/documentation/#ssg-deploy) lists the other
+The [command reference](https://docs.static-site-generator.com/ssg/index.html) lists the other
 targets.
