@@ -13,7 +13,7 @@ schema: "page"
 changefreq: "monthly"
 eyebrow: "Features"
 headline: "What ssg does, and where it stops"
-lead: "Each section says what the feature is and how to use it, checked against ssg 0.0.69."
+lead: "Each section says what the feature is and how to use it, checked against ssg 0.0.77."
 nav_features: "true"
 ---
 ## A quality gate on every build

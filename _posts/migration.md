@@ -25,7 +25,7 @@ the rename the command line has grown subcommands, introduced in 0.0.43.
 
 ## How do the old flags map to the new commands?
 
-| Shokunin-era command | ssg 0.0.69 |
+| Shokunin-era command | ssg 0.0.77 |
 | :--- | :--- |
 | `ssg -n=mysite` | Still supported, with a deprecation warning |
 | `ssg -c content -o public -t templates` | `ssg build -c content -o public -t templates` |

@@ -148,7 +148,7 @@ Not applicable: this repository is a website.
 - A shared header and footer in `_layouts/`, written once for the site.
 - Every fact about ssg is taken from its repository (source, README,
   CHANGELOG, SECURITY.md, CONTRIBUTING.md) and, where the repository
-  disagrees with itself, from the 0.0.69 release binary and crates.io; the
+  disagrees with itself, from the 0.0.77 release binary and crates.io; the
   commands on the site were run with that binary.
 
 ---

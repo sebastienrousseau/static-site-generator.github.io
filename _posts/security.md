@@ -20,17 +20,17 @@ nav_security: "true"
 
 Each package in a release has three companions: a `.sha256` file, an
 OpenPGP `.asc` signature, and a build provenance attestation recorded with
-GitHub. For the macOS arm64 archive of 0.0.69:
+GitHub. For the macOS arm64 archive of 0.0.77:
 
 ```bash
-shasum -a 256 -c ssg-v0.0.69-aarch64-apple-darwin.tar.gz.sha256
+shasum -a 256 -c ssg-v0.0.77-aarch64-apple-darwin.tar.gz.sha256
 
 curl -fsSLO https://raw.githubusercontent.com/sebastienrousseau/static-site-generator/main/KEYS.asc
 gpg --import KEYS.asc
-gpg --verify ssg-v0.0.69-aarch64-apple-darwin.tar.gz.asc \
-             ssg-v0.0.69-aarch64-apple-darwin.tar.gz
+gpg --verify ssg-v0.0.77-aarch64-apple-darwin.tar.gz.asc \
+             ssg-v0.0.77-aarch64-apple-darwin.tar.gz
 
-gh attestation verify ssg-v0.0.69-aarch64-apple-darwin.tar.gz \
+gh attestation verify ssg-v0.0.77-aarch64-apple-darwin.tar.gz \
   -R sebastienrousseau/static-site-generator
 ```
 

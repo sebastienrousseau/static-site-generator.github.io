@@ -32,7 +32,7 @@ until version 0.0.36, released in April 2026.
 | **Language** | Rust |
 | **Minimum Rust version** | 1.89 |
 | **Licence** | MIT or Apache-2.0, at your option |
-| **Latest release** | [0.0.69](https://github.com/sebastienrousseau/static-site-generator/releases/tag/v0.0.69), published 23 October 2026 |
+| **Latest release** | [0.0.77](https://github.com/sebastienrousseau/static-site-generator/releases/tag/v0.0.77), published 26 November 2026 |
 | **Source** | [github.com/sebastienrousseau/static-site-generator](https://github.com/sebastienrousseau/static-site-generator) |
 | **API reference** | [docs.static-site-generator.com](https://docs.static-site-generator.com/) |
 | **Themes** | [themes.static-site-generator.com](https://themes.static-site-generator.com/) |

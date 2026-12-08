@@ -1,8 +1,8 @@
 ---
 name: "ssg"
 short_name: "ssg"
-title: "Command reference for ssg 0.0.69 | Static Site Generator"
-description: "Reference for the ssg 0.0.69 command line: the build, dev, check, plugins, audit and deploy subcommands, their shared options, the legacy flags and the main ssg.toml keys."
+title: "Command reference for ssg 0.0.77 | Static Site Generator"
+description: "Reference for the ssg 0.0.77 command line: the build, dev, check, plugins, audit and deploy subcommands, their shared options, the legacy flags and the main ssg.toml keys."
 keywords: "ssg command reference, ssg build options, ssg audit options, ssg.toml"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -13,7 +13,7 @@ schema: "page"
 changefreq: "monthly"
 eyebrow: "Reference"
 headline: "Command reference"
-lead: "The ssg 0.0.69 command line, as printed by ssg --help."
+lead: "The ssg 0.0.77 command line, as printed by ssg --help."
 nav_reference: "true"
 ---
 ## Subcommands
@@ -65,7 +65,7 @@ upload.
 
 The bare-flag command line from the Shokunin days, such as
 `ssg -n mysite` or `ssg -c content -o public -t templates`, still runs in
-0.0.69 with a deprecation warning, and is due to be removed in 1.0. The
+0.0.77 with a deprecation warning, and is due to be removed in 1.0. The
 [migration page](/migration/#how-do-the-old-flags-map-to-the-new-commands)
 maps it to the subcommands.
 

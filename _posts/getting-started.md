@@ -26,7 +26,7 @@ ssg --version
 ```
 
 Or download a prebuilt package from the
-[0.0.69 release](https://github.com/sebastienrousseau/static-site-generator/releases/tag/v0.0.69): `.tar.gz` archives for Linux (glibc and musl) and
+[0.0.77 release](https://github.com/sebastienrousseau/static-site-generator/releases/tag/v0.0.77): `.tar.gz` archives for Linux (glibc and musl) and
 macOS, a `.zip` and an `.msi` for Windows, and `.deb`, `.rpm` and `.pkg`
 packages. Each has a `.sha256` file and a `.asc` signature beside it; the
 [security page](/security/#how-do-i-check-a-download) shows how to check
