@@ -68,7 +68,8 @@ git clone https://github.com/sebastienrousseau/shokunin.github.io.git
 cd shokunin.github.io
 ```
 
-Install `ssg` 0.0.69 or newer from its
+Install `ssg` with [mise](https://mise.jdx.dev/) (`mise install` reads the
+version from `mise.toml`), from its
 [releases](https://github.com/sebastienrousseau/static-site-generator/releases)
 or with `cargo install ssg`.
 
@@ -76,7 +77,8 @@ or with `cargo install ssg`.
 
 ## Requirements
 
-- **ssg** 0.0.69 or newer on `PATH` (CI pins the 0.0.69 release by SHA-256).
+- **ssg**, the latest release, installed by mise from `mise.toml` (CI pins
+  0.0.77 by SHA-256 and moves with each new release).
 - **Python** 3.11 or newer, for the build scripts.
 - **Chrome or Chromium**, for the per-page social images in `make build`
   and for `make screenshot`. Set `CHROME` to choose the binary. On macOS
