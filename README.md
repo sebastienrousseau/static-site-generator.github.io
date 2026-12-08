@@ -5,7 +5,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 -->
 
 <p align="center">
-  <img src="static/logo.svg" alt="Static Site Generator logo" width="128" />
+  <img src="https://cloudcdn.pro/static-site-generator/v1/logos/static-site-generator.svg" alt="Static Site Generator logo" width="128" />
 </p>
 
 <h1 align="center">static-site-generator.com</h1>
@@ -15,9 +15,9 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/shokunin.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/shokunin.github.io/pages.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/static-site-generator.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/static-site-generator.github.io/deploy-cloudflare.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://static-site-generator.com/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fstatic-site-generator.com&style=for-the-badge&labelColor=555555&label=static-site-generator.com" alt="Website" height="28" /></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/shokunin.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/shokunin.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/static-site-generator.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/static-site-generator.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
 </p>
 
@@ -64,8 +64,8 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 ### As a website project
 
 ```bash
-git clone https://github.com/sebastienrousseau/shokunin.github.io.git
-cd shokunin.github.io
+git clone https://github.com/sebastienrousseau/static-site-generator.github.io.git
+cd static-site-generator.github.io
 ```
 
 Install `ssg` with [mise](https://mise.jdx.dev/) (`mise install` reads the
@@ -90,7 +90,7 @@ or with `cargo install ssg`.
 ## Quick Start
 
 ```bash
-make build   # build into docs/ and run every check
+make build   # build into public/ and run every check
 make serve   # build, then serve on http://127.0.0.1:8000
 ```
 
@@ -107,7 +107,7 @@ by it:
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| shokunin.github.io | This repository: content, layouts and build scripts | Changing the website |
+| static-site-generator.github.io | This repository: content, layouts and build scripts | Changing the website |
 | static-site-generator | The generator the site documents; its source, README, CHANGELOG, SECURITY.md and release binaries are the source of every fact here | Using ssg |
 | Velocity theme | The design, from ssg-themes.github.io (MIT, see `LICENSES/`), with its accent taken from the ssg logo | Restyling the site |
 | Static Site Generator | Builds and audits the site | Building locally and in CI |
@@ -118,10 +118,10 @@ by it:
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Build | ssg compiles `_posts/` with `_layouts/` into `docs/` | Stable |
+| Build | ssg compiles `_posts/` with `_layouts/` into `public/` | Stable |
 | Colour | `scripts/contrast.py` holds every text pair to 7:1 and every UI pair to 3:1, in light and both dark blocks, including any rule that sets both `color` and `background` | Enforced in CI |
 | Checks | ssg quality gate (10/10 required), heading anchors, cross-page `#fragment` links, SRI hashes, `ssg audit` | Enforced in CI |
-| Deploy | GitHub Actions builds and deploys to GitHub Pages; nothing built is committed | Stable |
+| Deploy | GitHub Actions builds and deploys to Cloudflare Workers static assets (`wrangler.jsonc`); nothing built is committed | Stable |
 | Search | ssg's search widget in the header slot | Stable |
 | Structured data | WebSite, SoftwareApplication, Person, WebPage | Stable |
 | Social images | One 1200x630 Open Graph image per page, rendered at build time by `scripts/og_images.py` | Enforced in CI |
@@ -181,23 +181,30 @@ site, they win. Themes live at <https://themes.static-site-generator.com/>.
 ## Development
 
 ```bash
-make build       # contrast, ssg build, anchors, post-build checks, og images, ssg audit
+make build       # contrast, ssg build, anchors, post-build checks, og images, prune, ssg audit
 make serve       # build and serve locally
 make screenshot  # render static/images/screenshot.png from the build
 make clean       # remove build output
 ```
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull request.
-`.github/workflows/pages.yml` runs it on `main` and deploys `docs/` to
-GitHub Pages.
+`.github/workflows/deploy-cloudflare.yml` dry-runs the Worker config on
+pull requests, deploys `public/` to the `static-site-generator-preview`
+Worker on workers.dev from `feat/**` pushes, and to the
+`static-site-generator` Worker on the `static-site-generator.com/*` route
+from `main`, then submits the sitemap to IndexNow. `worker/notFound.js`
+answers `/404` with a 404 status. Images (logo, favicon, the default
+social card) come from cloudcdn.pro. `docs/WEBSITE-RUNBOOK.md` records the
+hosting, zone and SEO checks.
 
 ---
 
 ## Security
 
-Every page carries a strict Content Security Policy: scripts, styles and
-images from this origin only, and form submissions to this origin and
-Formspree. Every local script and stylesheet carries a Subresource Integrity
+Every page carries a strict Content Security Policy: scripts and styles
+from this origin only, images from this origin and cloudcdn.pro, and form
+submissions to this origin and Formspree. The Worker adds the same policy,
+with each page's script hashes, from the `_headers` file ssg writes. Every local script and stylesheet carries a Subresource Integrity
 hash, which the build verifies against the file. CI installs ssg from its
 release and checks the archive against a pinned SHA-256.
 
@@ -220,8 +227,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 The site moved from shokunin.one to static-site-generator.com in 0.0.3;
 page paths are unchanged, including `/migration/`, now titled Formerly
-Shokunin. The sitemap is dated by the last commit, and CI pins the ssg
-release it builds with.
+Shokunin. Each sitemap entry is dated by the last commit to its page, and
+CI pins the ssg release it builds with.
 
 ---
 
@@ -230,7 +237,8 @@ release it builds with.
 The site's source is available under [Apache-2.0](LICENSE-APACHE) or
 [MIT](LICENSE-MIT), at your option. The Velocity theme files in `_layouts/` are
 MIT-licensed; see [`LICENSES/`](LICENSES/). ssg itself is MIT OR
-Apache-2.0. The logo in `static/logo.svg` is ssg's, from
-`cloudcdn.pro/static-site-generator/images/logos/static-site-generator.svg`,
-the image the ssg README shows.
+Apache-2.0. The logo is ssg's, served from
+`cloudcdn.pro/static-site-generator/v1/logos/static-site-generator.svg`;
+`static/logo.svg` is the same file, read only when the build renders the
+social cards.
 

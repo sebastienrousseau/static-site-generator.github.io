@@ -82,11 +82,11 @@ language = "en-GB"
 
 content_dir = "_posts"
 template_dir = "_layouts"
-output_dir = "docs"
+output_dir = "public"
 
 [agents]
 agents_txt = true
-ai_plugin = true
+ai_plugin = false
 
 [edge_headers]
 targets = ["netlify", "cloudflare"]

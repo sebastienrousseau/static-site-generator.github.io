@@ -2,7 +2,7 @@
 name: "ssg"
 short_name: "ssg"
 title: "Privacy: what static-site-generator.com collects | Static Site Generator"
-description: "What happens to your data on static-site-generator.com: hosting on GitHub Pages, the contact form, and the theme preference stored in your browser."
+description: "What happens to your data on static-site-generator.com: hosting on Cloudflare, the contact form, and the theme preference stored in your browser."
 keywords: "static-site-generator.com privacy policy"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -23,9 +23,10 @@ analytics.
 
 ## Who hosts it?
 
-The site is served by GitHub Pages, which processes the technical data any
-web request carries, such as your IP address, under GitHub's own privacy
-policy.
+The site is served by Cloudflare, which processes the technical data any
+web request carries, such as your IP address, under Cloudflare's own privacy
+policy. Images such as the logo come from cloudcdn.pro, which receives the
+same technical data when your browser fetches them.
 
 ## What happens to a message I send?
 

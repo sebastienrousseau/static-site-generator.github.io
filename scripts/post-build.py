@@ -5,15 +5,19 @@
 - Points og:url and the hreflang alternate at each page's own canonical
   URL (the layout's shared head cannot know it; ssg sets the canonical).
 - Replaces the dev-server origin ssg leaves in some links with base_url.
-- Writes one sitemap.xml for the whole site, dated by the last commit,
-  so a rebuild of the same commit produces the same file.
-- Writes CNAME and llms.txt, and copies robots.txt, .well-known/,
-  static/ (site files such as a logo) and 404.html into the output.
-- Fails the build unless ssg's own 10-pillar quality gate passed 10/10.
+- Writes one sitemap.xml for the whole site; each entry is dated by the
+  last commit to the page's source, so a rebuild of the same commit
+  produces the same file.
+- Writes llms.txt, and copies robots.txt, .well-known/ (security.txt,
+  also to the root) and the 404 page, as 404.html, into the output.
+- Fails the build on a broken #fragment link, an SRI hash that does not
+  match its file, or unless ssg's own 10-pillar quality gate passed 10/10.
 """
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import os
 import re
@@ -27,95 +31,89 @@ CONFIG = tomllib.loads(Path("ssg.toml").read_text(encoding="utf-8"))
 BASE = CONFIG["base_url"].rstrip("/")
 OUT = Path(CONFIG["output_dir"])
 SKIP_IN_SITEMAP = {"404", "offline", "thanks"}
+DEV_HOSTS = ("http://127.0.0.1:8000", "http://localhost:8000")
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]+)"\s*/?>')
+OG_URL = re.compile(r'(<meta property="og:url" content=")[^"]*(")')
+HREFLANG = re.compile(r'(<link rel="alternate" href=")[^"]*(" hreflang=)')
+INTEGRITY_TAG = re.compile(r'<(?:script|link)\b[^>]*\bintegrity="([^"]+)"[^>]*>')
+LOCAL_REF = re.compile(r'\b(?:src|href)="(/[^"]+)"')
 
 
-def last_commit_date() -> str:
-    date = os.environ.get("SITE_DATE")
-    if date:
-        return date
+def git_date(*paths: str) -> str:
+    """Date (YYYY-MM-DD) of the last commit, or of the last one to paths."""
     out = subprocess.run(
-        ["git", "log", "-1", "--format=%cs"],
+        ["git", "log", "-1", "--format=%cs", "--", *paths],
         capture_output=True,
         text=True,
         check=False,
     )
-    return out.stdout.strip() or "1970-01-01"
+    return out.stdout.strip()
+
+
+def last_commit_date() -> str:
+    return os.environ.get("SITE_DATE") or git_date() or "1970-01-01"
 
 
 def source_date(page: Path) -> str:
     """Last commit date of the Markdown file a built page comes from."""
     rel = page.parent.relative_to(OUT)
-    src = Path(CONFIG["content_dir"]) / (f"{rel}.md" if str(rel) != "." else "index.md")
-    out = subprocess.run(
-        ["git", "log", "-1", "--format=%cs", "--", str(src)],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return out.stdout.strip() or last_commit_date()
+    name = f"{rel}.md" if str(rel) != "." else "index.md"
+    src = Path(CONFIG["content_dir"]) / name
+    return git_date(str(src)) or last_commit_date()
 
 
-def fix_page(page: Path) -> str | None:
+def fix_page(page: Path) -> tuple[str | None, str]:
+    """Rewrite one page; return its canonical URL and its source date."""
     text = page.read_text(encoding="utf-8")
-    for dev in ("http://127.0.0.1:8000", "http://localhost:8000"):
+    for dev in DEV_HOSTS:
         text = text.replace(dev, BASE)
     m = CANONICAL.search(text)
     url = m.group(1) if m else None
     if url:
-        text = re.sub(
-            r'(<meta property="og:url" content=")[^"]*(")', rf"\g<1>{url}\g<2>", text
-        )
-        text = re.sub(
-            r'(<link rel="alternate" href=")[^"]*(" hreflang=)',
-            rf"\g<1>{url}\g<2>",
-            text,
-        )
+        text = OG_URL.sub(rf"\g<1>{url}\g<2>", text)
+        text = HREFLANG.sub(rf"\g<1>{url}\g<2>", text)
     # dateModified: the last commit to the page's source, next to the
     # datePublished the layout prints, so freshness is machine-readable.
+    date = source_date(page)
     text = re.sub(
         r'("datePublished": "[^"]*")',
-        rf'\1,\n            "dateModified": "{source_date(page)}"',
+        rf'\1,\n            "dateModified": "{date}"',
         text,
         count=1,
     )
     page.write_text(text, encoding="utf-8")
-    return url
+    return url, date
 
 
 def title_of(page: Path) -> str:
-    m = re.search(
-        r"<title>(.*?)</title>", page.read_text(encoding="utf-8"), flags=re.DOTALL
-    )
+    text = page.read_text(encoding="utf-8")
+    m = re.search(r"<title>(.*?)</title>", text, flags=re.DOTALL)
     return m.group(1).strip() if m else page.parent.name
+
+
+def digest(asset: Path, algo: str) -> str:
+    if not asset.is_file():
+        return "missing"
+    return base64.b64encode(hashlib.new(algo, asset.read_bytes()).digest()).decode()
+
+
+def sri_findings(page: Path) -> list[str]:
+    bad = []
+    for m in INTEGRITY_TAG.finditer(page.read_text(encoding="utf-8")):
+        ref = LOCAL_REF.search(m.group(0))
+        if not ref:
+            continue
+        algo, _, want = m.group(1).partition("-")
+        got = digest(OUT / ref.group(1).lstrip("/"), algo)
+        if got != want:
+            why = got if got == "missing" else "hash differs"
+            bad.append(f"{page.relative_to(OUT)}: {ref.group(1)} ({why})")
+    return bad
 
 
 def check_sri() -> list[str]:
     """Each local <script>/<link> with integrity= must match its file."""
-    import base64
-    import hashlib
-
-    bad = []
-    tag = re.compile(r'<(?:script|link)\b[^>]*\bintegrity="([^"]+)"[^>]*>')
-    for page in sorted(OUT.rglob("*.html")):
-        for m in tag.finditer(page.read_text(encoding="utf-8")):
-            ref = re.search(r'\b(?:src|href)="(/[^"]+)"', m.group(0))
-            if not ref:
-                continue
-            algo, _, want = m.group(1).partition("-")
-            asset = OUT / ref.group(1).lstrip("/")
-            got = (
-                base64.b64encode(
-                    hashlib.new(algo, asset.read_bytes()).digest()
-                ).decode()
-                if asset.is_file()
-                else "missing"
-            )
-            if got != want:
-                bad.append(
-                    f"{page.relative_to(OUT)}: {ref.group(1)} ({got if got == 'missing' else 'hash differs'})"
-                )
-    return bad
+    return [f for page in sorted(OUT.rglob("*.html")) for f in sri_findings(page)]
 
 
 def check_fragments() -> list[str]:
@@ -123,61 +121,68 @@ def check_fragments() -> list[str]:
     ids = {}
     for page in OUT.rglob("index.html"):
         url = "/" + str(page.parent.relative_to(OUT)).replace(".", "") + "/"
-        ids[url.replace("//", "/")] = set(
-            re.findall(r'\bid="([^"]+)"', page.read_text(encoding="utf-8"))
-        )
+        text = page.read_text(encoding="utf-8")
+        ids[url.replace("//", "/")] = set(re.findall(r'\bid="([^"]+)"', text))
     bad = []
     for page in sorted(OUT.rglob("*.html")):
-        for path, frag in re.findall(
-            r'href="(/[^"#?]*)#([^"]+)"', page.read_text(encoding="utf-8")
-        ):
+        text = page.read_text(encoding="utf-8")
+        for path, frag in re.findall(r'href="(/[^"#?]*)#([^"]+)"', text):
             target = path if path.endswith("/") else path + "/"
             if frag not in ids.get(target, set()):
                 bad.append(f"{page.relative_to(OUT)}: {path}#{frag}")
     return sorted(set(bad))
 
 
-def main() -> None:
-    date = last_commit_date()
+def fix_pages() -> list[tuple[str, str, str]]:
+    """Rewrite every page; return (url, title, date) for the sitemap."""
     entries = []
     for page in sorted(OUT.rglob("*.html")):
-        url = fix_page(page)
-        top = page.relative_to(OUT).parts[0]
-        if url and top not in SKIP_IN_SITEMAP:
-            entries.append((url, title_of(page)))
+        url, date = fix_page(page)
+        if url and page.relative_to(OUT).parts[0] not in SKIP_IN_SITEMAP:
+            entries.append((url, title_of(page), date))
+    return entries
+
+
+def write_sitemap(entries: list[tuple[str, str, str]]) -> None:
     urls = "".join(
-        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{date}</lastmod>\n  </url>\n"
-        for u, _ in entries
+        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n"
+        for u, _, d in entries
     )
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
         encoding="utf-8",
     )
-    shutil.copy2("robots.txt", OUT / "robots.txt")
-    shutil.copytree(".well-known", OUT / ".well-known", dirs_exist_ok=True)
-    if Path("static").is_dir():
-        shutil.copytree("static", OUT, dirs_exist_ok=True)
-    # GitHub Pages serves /404.html for a missing page; every link in it
-    # is root-relative, so a copy of the built 404 page works there.
-    if (OUT / "404" / "index.html").is_file():
-        shutil.copy2(OUT / "404" / "index.html", OUT / "404.html")
-    domain = BASE.split("://", 1)[1]
-    (OUT / "CNAME").write_text(domain + "\n", encoding="utf-8")
-    pages = "".join(f"- [{t}]({u})\n" for u, t in entries)
+
+
+def write_llms(entries: list[tuple[str, str, str]]) -> None:
+    pages = "".join(f"- [{t}]({u})\n" for u, t, _ in entries)
     (OUT / "llms.txt").write_text(
-        f"# {CONFIG['site_name']}\n\n> {CONFIG['site_description']}\n\n## Pages\n\n{pages}",
+        f"# {CONFIG['site_name']}\n\n> {CONFIG['site_description']}\n\n"
+        f"## Pages\n\n{pages}",
         encoding="utf-8",
     )
-    print(f"post-build: {len(entries)} pages in sitemap.xml, dated {date}")
-    frags = check_fragments()
-    if frags:
-        print("broken #fragment links:\n  " + "\n  ".join(frags), file=sys.stderr)
+
+
+def copy_site_files() -> None:
+    shutil.copy2("robots.txt", OUT / "robots.txt")
+    shutil.copytree(".well-known", OUT / ".well-known", dirs_exist_ok=True)
+    # RFC 9116: the root security.txt is the same file (ssg writes an
+    # empty one there).
+    shutil.copy2(".well-known/security.txt", OUT / "security.txt")
+    # Workers static assets (not_found_handling "404-page") serve the root
+    # /404.html for a missing path; every link in it is root-relative.
+    if (OUT / "404" / "index.html").is_file():
+        shutil.copy2(OUT / "404" / "index.html", OUT / "404.html")
+
+
+def fail_on(findings: list[str], heading: str) -> None:
+    if findings:
+        print(f"{heading}:\n  " + "\n  ".join(findings), file=sys.stderr)
         sys.exit(1)
-    sri = check_sri()
-    if sri:
-        print("SRI check failed:\n  " + "\n  ".join(sri), file=sys.stderr)
-        sys.exit(1)
+
+
+def check_quality_gate() -> None:
     report = json.loads((OUT / "quality-gate-report.json").read_text(encoding="utf-8"))
     # Every pillar must pass. ssg 0.0.69's SRI pillar misreads an
     # apostrophe in an HTML comment in <head> as an opening quote, so
@@ -187,12 +192,22 @@ def main() -> None:
         for name, p in report["pillars"].items()
         for issue in p["issues"]
     ]
-    if issues or report["passed_pillars"] != report["total_pillars"]:
-        print("quality gate failed:\n  " + "\n  ".join(issues), file=sys.stderr)
-        sys.exit(1)
-    print(
-        f"quality gate: {report['passed_pillars']}/{report['total_pillars']} pillars, 0 issues"
-    )
+    if report["passed_pillars"] != report["total_pillars"]:
+        issues = issues or ["not every pillar passed"]
+    fail_on(issues, "quality gate failed")
+    passed, total = report["passed_pillars"], report["total_pillars"]
+    print(f"quality gate: {passed}/{total} pillars, 0 issues")
+
+
+def main() -> None:
+    entries = fix_pages()
+    write_sitemap(entries)
+    copy_site_files()
+    write_llms(entries)
+    print(f"post-build: {len(entries)} pages in sitemap.xml")
+    fail_on(check_fragments(), "broken #fragment links")
+    fail_on(check_sri(), "SRI check failed")
+    check_quality_gate()
 
 
 if __name__ == "__main__":
