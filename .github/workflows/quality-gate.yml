@@ -41,7 +41,7 @@ jobs:
       - name: Build and audit
         run: make build
 
-  # The layouts come from the static-site-generator theme in
+  # The layouts come from the launch theme in
   # ssg-themes.github.io. Check the theme out at a pinned commit and fail
   # when the committed _layouts/ differ from it, so a layout change made
   # here without the theme change (or the reverse) is caught in review.
@@ -52,13 +52,13 @@ jobs:
     timeout-minutes: 5
     env:
       # The ssg-themes.github.io commit whose
-      # themes/static-site-generator/_layouts this site matches.
-      THEME_SHA: "58f1b2803cbcf10f99f53143411b822a0e19b30b"
+      # themes/launch/_layouts this site matches.
+      THEME_SHA: "7f0fc1d893c90505cf94d00d1262811616cf3993"
     steps:
       - name: Require a pinned theme commit
         run: |
           if ! [[ "${THEME_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "::error::THEME_SHA is not a commit: publish themes/static-site-generator in ssg-themes.github.io and pin the commit that adds it."
+            echo "::error::THEME_SHA is not a commit: publish themes/launch in ssg-themes.github.io and pin the commit that adds it."
             exit 1
           fi
 
@@ -77,8 +77,8 @@ jobs:
 
       - name: Diff _layouts/ against the theme
         run: |
-          make theme-sync THEME_DIR=.theme/themes/static-site-generator
+          make theme-sync THEME_DIR=.theme/themes/launch
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
-            echo "::error::_layouts/ differs from themes/static-site-generator at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            echo "::error::_layouts/ differs from themes/launch at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
             exit 1
           fi

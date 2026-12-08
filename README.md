@@ -109,7 +109,7 @@ by it:
 | :--- | :--- | :--- |
 | static-site-generator.github.io | This repository: content, layouts and build scripts | Changing the website |
 | static-site-generator | The generator the site documents; its source, README, CHANGELOG, SECURITY.md and release binaries are the source of every fact here | Using ssg |
-| static-site-generator theme | The layouts, kept identical to `themes/static-site-generator` in ssg-themes.github.io: the Velocity theme (MIT, see `LICENSES/`) with its accent taken from the ssg logo | Restyling the site |
+| Launch theme | The layouts, kept identical to `themes/launch` in ssg-themes.github.io: the Velocity theme (MIT, see `LICENSES/`) with its accent taken from the ssg logo | Restyling the site |
 | Static Site Generator | Builds and audits the site | Building locally and in CI |
 
 ---
@@ -198,10 +198,10 @@ answers `/404` with a 404 status. Images (logo, favicon, the default
 social card) come from cloudcdn.pro. `docs/WEBSITE-RUNBOOK.md` records the
 hosting, zone and SEO checks.
 
-`_layouts/` is a copy of `themes/static-site-generator` in
+`_layouts/` is a copy of `themes/launch` in
 [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
 Change a layout there first, then run
-`make theme-sync THEME_DIR=<ssg-themes>/themes/static-site-generator` and
+`make theme-sync THEME_DIR=<ssg-themes>/themes/launch` and
 bump `THEME_SHA` in `quality-gate.yml`; the "Layouts match the theme" job
 fails when the two differ.
 

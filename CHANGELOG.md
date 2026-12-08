@@ -9,6 +9,10 @@ shokunin.one), are documented here.
 
 ### Changed
 
+- The layouts come from the renamed, brand-free `launch` theme
+  (formerly `static-site-generator`) in ssg-themes.github.io. The
+  product copy the old layouts printed now lives in each page's front
+  matter, so the pages render as before.
 - Served from Cloudflare Workers static assets instead of GitHub Pages:
   a preview Worker on workers.dev for each release branch, and the
   `static-site-generator` Worker on the `static-site-generator.com/*`
