@@ -265,28 +265,24 @@
     font-size: 0.9em;
   }
 
-  /* A fenced block cannot reflow — its lines have a fixed width — so it
-     scrolls inside its own box rather than widening the page (WCAG 1.4.10).
-     Focusable for the same reason the table wrapper is: a scroll region a
-     keyboard user cannot reach holds unreachable content. */
+  /* Wrapped rather than scrolled: a code block that
+     never overflows needs no scroll region, so there is nothing a keyboard
+     user cannot reach and nothing to reflow (WCAG 1.4.10, 2.1.1). A
+     scrolled block without tabindex failed axe's
+     scrollable-region-focusable on the long commands. */
   pre {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     padding: var(--space-s);
     background: var(--surface-soft);
     border: 1px solid var(--line-soft);
     border-radius: var(--radius-sm);
   }
 
-  pre:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-  }
-
   pre code {
     background: none;
     padding: 0;
-    white-space: pre;
+    white-space: inherit;
   }
 }
 
@@ -646,6 +642,15 @@
   .card p {
     color: var(--ink-muted);
     font-size: var(--step--1);
+  }
+
+  /* A link alone in its paragraph is a control, not running text, so the
+     inline exception of 2.5.5 (AAA) does not cover it: it gets the same
+     44px box as the nav links. */
+  .card p > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
   /* Container query: a card laid out in a wide slot gets a roomier

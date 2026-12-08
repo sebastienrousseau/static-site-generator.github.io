@@ -5,7 +5,45 @@
 All notable changes to this website, static-site-generator.com (formerly
 shokunin.one), are documented here.
 
-## [0.0.4] - Unreleased
+## [0.0.5] - Unreleased
+
+### Changed
+
+- The layouts come from the renamed, brand-free `launch` theme
+  (formerly `static-site-generator`) in ssg-themes.github.io. The
+  product copy the old layouts printed now lives in each page's front
+  matter, so the pages render as before.
+- Served from Cloudflare Workers static assets instead of GitHub Pages:
+  a preview Worker on workers.dev for each release branch, and the
+  `static-site-generator` Worker on the `static-site-generator.com/*`
+  route from `main`. A missing page answers 404 with the site's own page,
+  and the `_headers` CSP and security headers ssg writes now apply. The
+  sitemap is submitted to IndexNow after each production deploy.
+- Built with ssg 0.0.77, the latest release, pinned in `mise.toml` and,
+  by SHA-256, in CI. The pages that name the latest release describe
+  0.0.77, and the changelog page covers 0.0.70 to 0.0.77.
+- The build writes `public/`; `docs/` holds the website runbook.
+- Images come from cloudcdn.pro: the favicon, a touch icon and the
+  default social card. The page CSP allows that host for images.
+- `_layouts/` is the `static-site-generator` theme of ssg-themes.github.io,
+  and CI fails when they differ.
+- Titles of 60 characters or fewer and descriptions of 110 to 160 on
+  every page, checked with canonical URLs, headings and image hosts by
+  `scripts/check-seo.py` in `make build`.
+- Each sitemap entry and `dateModified` is the last commit to its page.
+
+### Fixed
+
+- Links, `security.txt` and `SECURITY.md` named the repository's old
+  name, shokunin.github.io; `security.txt` expires within a year, and
+  the root `/security.txt` is the same file instead of an empty one.
+- No more `/.well-known/ai-plugin.json` or `mcp.json` naming endpoints
+  and a mailbox the site does not have, no `/404/` page served with a
+  200, and no nested copies of the sitemap and feeds.
+- Workflows no longer keep the token in `.git/config` (zizmor), and
+  Dependabot keeps the pinned actions current.
+
+## [0.0.4] - 2026-10-26 (merged, not tagged)
 
 ### Changed
 
