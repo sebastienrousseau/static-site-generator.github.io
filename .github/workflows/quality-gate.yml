@@ -51,9 +51,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      # Pending: themes/static-site-generator is not yet published in
-      # ssg-themes.github.io. Replace with the commit that adds it.
-      THEME_SHA: "PENDING"
+      # The ssg-themes.github.io commit whose
+      # themes/static-site-generator/_layouts this site matches.
+      THEME_SHA: "58f1b2803cbcf10f99f53143411b822a0e19b30b"
     steps:
       - name: Require a pinned theme commit
         run: |
