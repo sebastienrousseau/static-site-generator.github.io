@@ -1,7 +1,7 @@
 ---
 name: "ssg"
 short_name: "ssg"
-title: "Getting started with ssg: install, scaffold, build and audit | Static Site Generator"
+title: "Getting started with ssg | Static Site Generator"
 description: "Install Static Site Generator (ssg) from crates.io or a release archive, scaffold a project, build it, serve it locally and audit the output."
 keywords: "ssg getting started, cargo install ssg, ssg build, ssg audit"
 author: "Sebastien Rousseau"

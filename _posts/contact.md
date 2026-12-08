@@ -2,7 +2,7 @@
 name: "ssg"
 short_name: "ssg"
 title: "Contact | Static Site Generator"
-description: "Send a question or feedback about Static Site Generator (ssg) or this website. Bugs and feature requests are best filed as GitHub issues, and security reports go by email."
+description: "Send a question or feedback about Static Site Generator (ssg) or this website. File bugs and feature requests as GitHub issues; report security flaws privately."
 keywords: "contact static site generator, ssg support, ssg feedback"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

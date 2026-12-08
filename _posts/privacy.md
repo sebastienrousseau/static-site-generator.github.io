@@ -1,7 +1,7 @@
 ---
 name: "ssg"
 short_name: "ssg"
-title: "Privacy: what static-site-generator.com collects | Static Site Generator"
+title: "Privacy | Static Site Generator"
 description: "What happens to your data on static-site-generator.com: hosting on Cloudflare, the contact form, and the theme preference stored in your browser."
 keywords: "static-site-generator.com privacy policy"
 author: "Sebastien Rousseau"

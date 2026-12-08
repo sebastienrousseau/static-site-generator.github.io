@@ -2,7 +2,7 @@
 name: "ssg"
 short_name: "ssg"
 title: "Command reference for ssg 0.0.77 | Static Site Generator"
-description: "Reference for the ssg 0.0.77 command line: the build, dev, check, plugins, audit and deploy subcommands, their shared options, the legacy flags and the main ssg.toml keys."
+description: "Reference for the ssg 0.0.77 command line: the build, dev, check, plugins, audit and deploy subcommands, their options, the legacy flags and ssg.toml keys."
 keywords: "ssg command reference, ssg build options, ssg audit options, ssg.toml"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

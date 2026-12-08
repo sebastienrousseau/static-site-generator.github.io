@@ -1,8 +1,8 @@
 ---
 name: "ssg"
 short_name: "ssg"
-title: "Static Site Generator (ssg): a Rust static site generator that checks what it builds"
-description: "Static Site Generator (ssg) is an open-source static site generator written in Rust. It builds a site from Markdown and templates, scores it on a ten-pillar quality gate and audits the output on fifteen gates."
+title: "Static Site Generator: a Rust SSG that checks its output"
+description: "Static Site Generator (ssg) is an open-source Rust static site generator. It builds a site from Markdown, scores it on a ten-pillar quality gate and audits it."
 keywords: "Static Site Generator, ssg, Rust static site generator, cargo install ssg, accessibility audit, CSP, Subresource Integrity"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

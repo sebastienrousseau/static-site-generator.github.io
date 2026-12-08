@@ -1,7 +1,7 @@
 ---
 name: "ssg"
 short_name: "ssg"
-title: "Formerly Shokunin: the rename and the old flags | Static Site Generator"
+title: "Formerly Shokunin: the rename | Static Site Generator"
 description: "Static Site Generator was called Shokunin until version 0.0.36. What the rename changed, and how the Shokunin-era command line maps to the ssg subcommands."
 keywords: "shokunin, shokunin rename, shokunin to ssg, ssg legacy flags"
 author: "Sebastien Rousseau"

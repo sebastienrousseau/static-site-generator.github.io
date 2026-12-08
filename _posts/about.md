@@ -2,7 +2,7 @@
 name: "ssg"
 short_name: "ssg"
 title: "About Static Site Generator | Static Site Generator"
-description: "Who builds Static Site Generator (ssg), and the facts about the project: its crate, licence, minimum Rust version, latest release and where its source and security policy live."
+description: "Who builds Static Site Generator (ssg), and the facts about it: crate, licence, minimum Rust version, latest release, source and security policy."
 keywords: "ssg author, sebastien rousseau, ssg licence"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

@@ -13,7 +13,8 @@ help:
 # contrast.py gates the colour tokens (WCAG AAA text, 3:1 UI); ssg's own
 # quality gate runs inside post-build.py; prune-output.py reduces the
 # tree to what the Worker serves; `ssg audit` then checks the final files
-# (WCAG, JSON-LD, CSP/SRI, links, metadata, feeds...).
+# (WCAG, JSON-LD, CSP/SRI, links, metadata, feeds...) and check-seo.py
+# the URL, title, heading and image rules of WEBSITE-STANDARD.md.
 build:
 	rm -rf public
 	python3 scripts/contrast.py
@@ -23,6 +24,7 @@ build:
 	python3 scripts/og_images.py
 	python3 scripts/prune-output.py public
 	ssg audit -o public -f ssg.toml --skip-network
+	python3 scripts/check-seo.py public https://static-site-generator.com
 
 serve: build
 	python3 -m http.server 8000 --bind 127.0.0.1 --directory public

@@ -1,8 +1,8 @@
 ---
 name: "ssg"
 short_name: "ssg"
-title: "Security: verifying releases and reporting vulnerabilities | Static Site Generator"
-description: "How to check an ssg release before running it (SHA-256, OpenPGP signature, build provenance), what ssg does for your site's security, and how to report a vulnerability."
+title: "Security and release verification | Static Site Generator"
+description: "How to check an ssg release before you run it (SHA-256, OpenPGP signature, build provenance), what ssg does for your site's security, and how to report a flaw."
 keywords: "ssg security, verify ssg release, ssg gpg signature, ssg slsa provenance, report vulnerability"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

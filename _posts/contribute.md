@@ -1,7 +1,7 @@
 ---
 name: "ssg"
 short_name: "ssg"
-title: "Contributing to Static Site Generator | Static Site Generator"
+title: "Contributing to ssg | Static Site Generator"
 description: "How to report a bug, suggest a feature or send a change to Static Site Generator (ssg): setting up, running the tests and opening a pull request."
 keywords: "contribute to ssg, ssg development"
 author: "Sebastien Rousseau"

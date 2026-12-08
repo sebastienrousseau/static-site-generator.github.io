@@ -1,8 +1,8 @@
 ---
 name: "ssg"
 short_name: "ssg"
-title: "Features: quality gate, audit gates, CSP, schemas and deploys | Static Site Generator"
-description: "What Static Site Generator (ssg) does: a quality gate on every build, fifteen audit gates, CSP and Subresource Integrity, content schemas, feeds and search, and one-command deploys."
+title: "Features: quality gate, audits, CSP | Static Site Generator"
+description: "What Static Site Generator (ssg) does: a quality gate on every build, fifteen audit gates, CSP and SRI, content schemas, feeds, search and one-command deploys."
 keywords: "ssg features, static site generator audit, wcag, csp sri, content schema, rss atom, deploy netlify vercel"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
