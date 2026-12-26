@@ -1,0 +1,7 @@
+{
+  "Person": ["name", "sameAs", "url"],
+  "SoftwareApplication": ["aggregateRating", "alternateName", "applicationCategory", "author", "description", "downloadUrl", "isAccessibleForFree", "license", "name", "offers", "operatingSystem", "review", "softwareHelp", "url"],
+  "SoftwareSourceCode": ["alternateName", "author", "codeRepository", "description", "isAccessibleForFree", "license", "name", "programmingLanguage", "runtimePlatform", "url"],
+  "WebPage": ["about", "author", "dateModified", "datePublished", "description", "inLanguage", "isPartOf", "name", "url"],
+  "WebSite": ["description", "inLanguage", "name", "publisher", "url"]
+}

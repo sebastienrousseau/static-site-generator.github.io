@@ -7,6 +7,7 @@
 - Replaces the dev-server origin ssg leaves in some links with base_url.
 - Points the theme's /documentation/ links at the docs host, where the
   command reference lives (the site has no /documentation/ page).
+- Describes ssg in the JSON-LD as source code, not an app (json_ld.py).
 - Writes one sitemap.xml for the whole site; each entry is dated by the
   last commit to the page's source, so a rebuild of the same commit
   produces the same file.
@@ -28,6 +29,8 @@ import subprocess
 import sys
 import tomllib
 from pathlib import Path
+
+import json_ld
 
 CONFIG = tomllib.loads(Path("ssg.toml").read_text(encoding="utf-8"))
 BASE = CONFIG["base_url"].rstrip("/")
@@ -80,12 +83,13 @@ def fix_page(page: Path) -> tuple[str | None, str]:
     if url:
         text = OG_URL.sub(rf"\g<1>{url}\g<2>", text)
         text = HREFLANG.sub(rf"\g<1>{url}\g<2>", text)
+    text = json_ld.fix_page(text)
     # dateModified: the last commit to the page's source, next to the
     # datePublished the layout prints, so freshness is machine-readable.
     date = source_date(page)
     text = re.sub(
         r'("datePublished": "[^"]*")',
-        rf'\1,\n            "dateModified": "{date}"',
+        rf'\1,\n      "dateModified": "{date}"',
         text,
         count=1,
     )

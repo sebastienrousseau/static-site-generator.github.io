@@ -123,7 +123,7 @@ by it:
 | Checks | ssg quality gate (10/10 required), heading anchors, cross-page `#fragment` links, SRI hashes, `ssg audit` | Enforced in CI |
 | Deploy | GitHub Actions builds and deploys to Cloudflare Workers static assets (`wrangler.jsonc`); nothing built is committed | Stable |
 | Search | ssg's search widget in the header slot | Stable |
-| Structured data | WebSite, SoftwareApplication, Person, WebPage | Stable |
+| Structured data | WebSite, SoftwareSourceCode, Person, WebPage; `scripts/schema_types.py` checks each field against schema.org and Google's rules | Enforced in CI |
 | Social images | One 1200x630 Open Graph image per page, rendered at build time by `scripts/og_images.py` | Enforced in CI |
 
 ---
@@ -181,7 +181,7 @@ site, they win. Themes live at <https://themes.static-site-generator.com/>.
 ## Development
 
 ```bash
-make build       # contrast, ssg build, anchors, post-build checks, og images, prune, ssg audit
+make build       # tests, contrast, ssg build, anchors, post-build checks, og images, prune, ssg audit, SEO and schema checks
 make serve       # build and serve locally
 make screenshot  # render static/images/screenshot.png from the build
 make theme-sync THEME_DIR=...  # copy _layouts/ from the theme
@@ -203,7 +203,10 @@ hosting, zone and SEO checks.
 Change a layout there first, then run
 `make theme-sync THEME_DIR=<ssg-themes>/themes/launch` and
 bump `THEME_SHA` in `quality-gate.yml`; the "Layouts match the theme" job
-fails when the two differ.
+fails when the two differ. The gallery has since renamed `launch` to
+`opensource` and redesigned it, so the pin stays on the last commit with
+the design this site uses; `scripts/json_ld.py` corrects the structured
+data that commit prints.
 
 ---
 
