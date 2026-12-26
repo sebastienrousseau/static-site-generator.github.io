@@ -142,7 +142,7 @@ Not applicable: this repository is a website.
 
 ## Features
 
-- Sixteen pages: home, features, getting started, command reference,
+- Fifteen pages: home, features, getting started,
   Formerly Shokunin (the rename and the old flags), security, FAQ, about, changelog, contributing,
   contact, accessibility, privacy, terms, colophon and 404.
 - A shared header and footer in `_layouts/`, written once for the site.
