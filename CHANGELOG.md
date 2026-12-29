@@ -5,7 +5,36 @@
 All notable changes to this website, static-site-generator.com (formerly
 shokunin.one), are documented here.
 
-## [0.0.6] - Unreleased
+## [Unreleased]
+
+### Changed
+
+- The Cloudflare Workers say what they are: `static-site-generator` is now
+  `static-site-generator-site` and `static-site-generator-preview` is now
+  `static-site-generator-site-preview`. The route and the site are
+  unchanged.
+
+## [0.0.7] - 2026-12-26
+
+### Fixed
+
+- Every page describes ssg to search engines as source code instead of a
+  software app. Google needs a rating or a review for an app, and ssg has
+  none; schema.org also gives an app no code repository or programming
+  language. The app category, download link and help link, fields only an
+  app has, are gone from the structured data; the pages still link to
+  crates.io and the documentation.
+- The site's structured data no longer carries a different description on
+  each page.
+
+### Added
+
+- `scripts/schema_types.py`, run by `make build`, checks every structured
+  data field against the fields schema.org gives its type, and what
+  Google requires of an app. It finds 60 faults in the 0.0.6 build and
+  none in this one.
+
+## [0.0.6] - 2026-12-08 (merged, not tagged)
 
 ### Removed
 

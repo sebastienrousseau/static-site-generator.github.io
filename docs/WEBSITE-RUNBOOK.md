@@ -14,6 +14,10 @@ from shokunin.one). The zone's `doc.` host redirects to `docs.`, a zone
 rule.
 
 ## 1. Hosting and deploy
+- [x] Workers named by product and type
+  (2026-12-29: `static-site-generator` is now `static-site-generator-site`
+  and `static-site-generator-preview` is now
+  `static-site-generator-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route
   static-site-generator.com/* (`wrangler.jsonc`:
   `static-site-generator-preview` on workers.dev, `env.production`
@@ -112,7 +116,8 @@ rule.
 - [x] noindex on 404, thank-you and retired pages; not in the sitemap
   (404.html carries `noindex, follow`; the sitemap lists 15 pages, no
   404; the site has no thank-you page; check-seo fails otherwise).
-- [x] JSON-LD valid (`ssg audit` jsonld gate OK).
+- [x] JSON-LD valid (`ssg audit` jsonld gate OK; since 0.0.7
+  `scripts/schema_types.py`: 0 faults in 15 pages, 2026-12-26).
 - [x] llms.txt (written by post-build.py from the sitemap entries).
 - [x] Every external link 200; forms post to real endpoints (2026-12-08:
   19 distinct external links, all 200; the contact form posts to

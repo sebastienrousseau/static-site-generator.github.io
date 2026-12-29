@@ -123,7 +123,7 @@ by it:
 | Checks | ssg quality gate (10/10 required), heading anchors, cross-page `#fragment` links, SRI hashes, `ssg audit` | Enforced in CI |
 | Deploy | GitHub Actions builds and deploys to Cloudflare Workers static assets (`wrangler.jsonc`); nothing built is committed | Stable |
 | Search | ssg's search widget in the header slot | Stable |
-| Structured data | WebSite, SoftwareApplication, Person, WebPage | Stable |
+| Structured data | WebSite, SoftwareSourceCode, Person, WebPage; `scripts/schema_types.py` checks each field against schema.org and Google's rules | Enforced in CI |
 | Social images | One 1200x630 Open Graph image per page, rendered at build time by `scripts/og_images.py` | Enforced in CI |
 
 ---
@@ -142,7 +142,7 @@ Not applicable: this repository is a website.
 
 ## Features
 
-- Sixteen pages: home, features, getting started, command reference,
+- Fifteen pages: home, features, getting started,
   Formerly Shokunin (the rename and the old flags), security, FAQ, about, changelog, contributing,
   contact, accessibility, privacy, terms, colophon and 404.
 - A shared header and footer in `_layouts/`, written once for the site.
@@ -181,7 +181,7 @@ site, they win. Themes live at <https://themes.static-site-generator.com/>.
 ## Development
 
 ```bash
-make build       # contrast, ssg build, anchors, post-build checks, og images, prune, ssg audit
+make build       # tests, contrast, ssg build, anchors, post-build checks, og images, prune, ssg audit, SEO and schema checks
 make serve       # build and serve locally
 make screenshot  # render static/images/screenshot.png from the build
 make theme-sync THEME_DIR=...  # copy _layouts/ from the theme
@@ -190,9 +190,9 @@ make clean       # remove build output
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull request.
 `.github/workflows/deploy-cloudflare.yml` dry-runs the Worker config on
-pull requests, deploys `public/` to the `static-site-generator-preview`
+pull requests, deploys `public/` to the `static-site-generator-site-preview`
 Worker on workers.dev from `feat/**` pushes, and to the
-`static-site-generator` Worker on the `static-site-generator.com/*` route
+`static-site-generator-site` Worker on the `static-site-generator.com/*` route
 from `main`, then submits the sitemap to IndexNow. `worker/notFound.js`
 answers `/404` with a 404 status. Images (logo, favicon, the default
 social card) come from cloudcdn.pro. `docs/WEBSITE-RUNBOOK.md` records the
@@ -203,7 +203,10 @@ hosting, zone and SEO checks.
 Change a layout there first, then run
 `make theme-sync THEME_DIR=<ssg-themes>/themes/launch` and
 bump `THEME_SHA` in `quality-gate.yml`; the "Layouts match the theme" job
-fails when the two differ.
+fails when the two differ. The gallery has since renamed `launch` to
+`opensource` and redesigned it, so the pin stays on the last commit with
+the design this site uses; `scripts/json_ld.py` corrects the structured
+data that commit prints.
 
 ---
 
