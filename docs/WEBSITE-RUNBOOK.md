@@ -14,6 +14,10 @@ from shokunin.one). The zone's `doc.` host redirects to `docs.`, a zone
 rule.
 
 ## 1. Hosting and deploy
+- [x] Workers named by product and type
+  (2026-12-29: `static-site-generator` is now `static-site-generator-site`
+  and `static-site-generator-preview` is now
+  `static-site-generator-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route
   static-site-generator.com/* (`wrangler.jsonc`:
   `static-site-generator-preview` on workers.dev, `env.production`

@@ -5,6 +5,15 @@
 All notable changes to this website, static-site-generator.com (formerly
 shokunin.one), are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- The Cloudflare Workers say what they are: `static-site-generator` is now
+  `static-site-generator-site` and `static-site-generator-preview` is now
+  `static-site-generator-site-preview`. The route and the site are
+  unchanged.
+
 ## [0.0.7] - 2026-12-26
 
 ### Fixed

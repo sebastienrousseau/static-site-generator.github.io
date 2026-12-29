@@ -2,7 +2,7 @@
 # Builds the site and deploys public/ to Cloudflare (Workers static assets).
 # - pull request: validate the config with a dry run, no credentials.
 # - push to a feat/** branch (or a manual run off main): deploy a
-#   preview to static-site-generator-preview on workers.dev only, then
+#   preview to static-site-generator-site-preview on workers.dev only, then
 #   check from the runner that the IndexNow step production runs would
 #   succeed.
 # - push to main: deploy production, serving static-site-generator.com, then
@@ -82,7 +82,7 @@ jobs:
         if: github.ref != 'refs/heads/main'
         run: >-
           python3 scripts/indexnow.py --check
-          https://static-site-generator-preview.team-rousseau-account.workers.dev
+          https://static-site-generator-site-preview.team-rousseau-account.workers.dev
           public https://static-site-generator.com
 
       - name: Deploy production

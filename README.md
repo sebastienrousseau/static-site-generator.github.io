@@ -190,9 +190,9 @@ make clean       # remove build output
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull request.
 `.github/workflows/deploy-cloudflare.yml` dry-runs the Worker config on
-pull requests, deploys `public/` to the `static-site-generator-preview`
+pull requests, deploys `public/` to the `static-site-generator-site-preview`
 Worker on workers.dev from `feat/**` pushes, and to the
-`static-site-generator` Worker on the `static-site-generator.com/*` route
+`static-site-generator-site` Worker on the `static-site-generator.com/*` route
 from `main`, then submits the sitemap to IndexNow. `worker/notFound.js`
 answers `/404` with a 404 status. Images (logo, favicon, the default
 social card) come from cloudcdn.pro. `docs/WEBSITE-RUNBOOK.md` records the
